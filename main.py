@@ -6,8 +6,12 @@ ENTRY = (
 )
 
 
+MIN_CHARS = 91  # 65% of the 140-char gate
+MAX_CHARS = 112  # 80% of the 140-char gate
+
+
 def main():
-    assert len(ENTRY) <= 140, len(ENTRY)
+    assert MIN_CHARS <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
     assert "\n" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
